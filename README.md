@@ -5,10 +5,10 @@ M.Sc. Computer Science Dissertation · Trinity College Dublin
 
 ---
 
-This project builds a knowledge-graph-augmented retrieval system that predicts which companies
+This project builds a knowledge-graph-augmented retrieval system that identifies which companies
 experience significant abnormal stock-price movement after a supply-chain event (SEC 8-K filing).
 The pipeline goes from raw ticker symbols all the way through to a fine-tuned language model
-and a five-system evaluation with statistical significance tests.
+and a six-system evaluation with statistical significance tests.
 
 There are four stages: building the knowledge graph, labelling affected companies,
 setting up hybrid retrieval, and fine-tuning + evaluating the RAFT model. Each stage feeds
@@ -270,6 +270,16 @@ Example questions the agent can answer:
 - "List all joint-venture edges in the graph."
 - "What do AAPL's supplier-concentration filings say about component risk?"
 
+**Live run (December 2026):** Asked the TSMC/October 2024 question above. The agent took
+5 turns and 13 tool calls — graph traversal to find 12 connected firms, company metadata
+lookups, then 13 price windows around 2024-10-15. It returned a sourced table of month
+returns and identified, without being prompted, that the sharp single-day drops on October
+15 (KLAC −14.7 %, AMAT −10.7 %, ENTG −7.9 %) were caused by ASML accidentally releasing
+early guidance that morning, while TSMC's fabless customers (AMD, AVGO, NXPI, AMBA) ended
+the month up 4–14 % on the back of TSMC's own earnings beat on October 17. The agent
+correctly separated upstream equipment vendors from downstream fabless customers using only
+the graph edges and filing provenance — no hard-coded market knowledge.
+
 The agent never writes to the graph. It is safe to run at any time after Step 7.
 
 ### Agent 2 — Edge Curation Agent (`agents/edge_curation_agent.py`)
@@ -418,7 +428,7 @@ the retrieval stage because firm profiles already encode relationship text in wo
 ## Stage 4 — RAFT Fine-tuning and Evaluation
 
 This stage builds the RAFT training dataset, fine-tunes the model, and runs the
-full five-system evaluation.
+full six-system evaluation.
 
 ### Step 15 — Build the RAFT dataset
 
@@ -515,22 +525,38 @@ S4 vs A1. Results go to `data/eval/stat_tests_ff.json` and `data/eval/stat_tests
 
 ## Current Results (as of July 2026)
 
-These are the final evaluation numbers on 292 test events, FF benchmark:
+These are the final evaluation numbers on 292 test events, FF benchmark (Table 6.4 of the
+dissertation):
 
-| System | Precision | Recall | F1 | MRR |
-|--------|-----------|--------|----|-----|
-| S0: Sector co-movement | 0.191 | 0.224 | 0.184 | 0.400 |
-| S1: LLM only | 0.126 | 0.023 | 0.036 | 0.204 |
-| S2: LLM + RAG (text) | 0.126 | 0.023 | 0.036 | 0.219 |
-| S3: LLM + RAG + KG | 0.126 | 0.023 | 0.036 | 0.219 |
-| **S4: RAFT (proposed)** | **0.130** | **0.018** | **0.030** | **0.192** |
-| A1: Base model, same prompts | 0.127 | 0.020 | 0.032 | 0.197 |
+| System | Precision | Recall | F1 |
+|--------|-----------|--------|----|
+| S0: Sector heuristic | 0.191 | 0.224 | 0.184 |
+| S1: Language model only | 0.150 | 0.031 | 0.048 |
+| S2: LLM + text retrieval | 0.162 | 0.052 | 0.073 |
+| S3: LLM + graph-expanded retrieval | 0.176 | 0.054 | 0.074 |
+| S4: RAFT adapter, stored oracle context | 0.130 | 0.018 | 0.030 |
+| **S4′: RAFT adapter, genuine retrieval context** | **0.166** | **0.050** | **0.071** |
 
-The RAFT adapter does not significantly outperform the base model (ΔF1=−0.002, p=0.162).
-One epoch of training (276 steps) is not enough to go beyond what the structured prompt
-format already achieves. The KG signal is statistically real at the labelling level
-(Gate L4, p=0.016), but has not yet translated into LLM reasoning improvements at this
-training scale.
+No language-model configuration approaches the sector heuristic (best LLM F1 = 0.074 vs
+heuristic F1 = 0.184); recall, driven by predicted-set size, is the binding constraint.
+
+With inference-time context held fixed at genuine retrieval, the RAFT adapter is
+indistinguishable from the base model (ΔF1=−0.003, p=0.386). An apparently large loss in
+the original S4 result (F1=0.030) is a context-construction confound: S4 was evaluated on
+the fine-tuning pipeline's stored oracle context while the baselines used genuine retrieval.
+Once context is held fixed (S4′ vs S3), the adapter's effect is −0.003 and not statistically
+distinguishable from zero. The KG signal is statistically real at the labelling level
+(Gate L4, p=0.016), but does not transfer into end-to-end identification at this training
+scale.
+
+**Where the graph signal does show up:** the KG query agent (read-only, no fine-tuning)
+uses the graph edges to separate upstream equipment vendors from downstream fabless customers
+in a single traversal — a distinction the sector heuristic cannot make because both groups
+share the same GICS code. In the October 2024 ASML guidance-leak event, equipment suppliers
+(AMAT, KLAC, ENTG) fell 8–15 % on the day while TSMC's fabless customers (AMD, AVGO,
+NXPI) ended the month up 4–14 %. The graph encodes that distinction; a sector label does
+not. This is the gap the RAFT approach was designed to close — and what future work at
+higher training scale should target.
 
 ---
 
