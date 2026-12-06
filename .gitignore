@@ -1,10 +1,50 @@
-__pycache__/
-*.pyc
-.DS_Store
+# Python
 .venv/
 .venv_mlx/
-data/
-review/
-results/
-*.parquet
-*.safetensors
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data — raw pulls, large files, generated artifacts
+data/raw/
+data/labeled/
+data/raft/
+data/finetune/
+data/retrieval/chroma_db/
+data/eval/
+data/snapshots/
+data/edges/
+data/interim/
+
+# Model weights and adapters
+models/
+
+# KG exports (large binary)
+kg/*.gpickle
+
+# Review CSVs with personal annotations — keep structure, skip content
+# review/  <-- intentionally NOT ignored; candidate CSVs are part of the pipeline
+
+# Neo4j local DB
+neo4j_db/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets / env
+.env
+*.env.local
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
