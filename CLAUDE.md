@@ -47,7 +47,7 @@ audit after 08. The agent pre-fills sources so the human *reviews, not researche
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export SEC_USER_AGENT="TCD MSc Research your.real.email@tcd.ie"   # MANDATORY for SEC + Wikidata
+export SEC_USER_AGENT="Your Name your.name@example.com"   # MANDATORY for SEC + Wikidata
 export NEO4J_PASSWORD="..."                                       # from Neo4j Desktop
 ```
 Neo4j Desktop must be running with a local DB on `bolt://localhost:7687` before 07/09.

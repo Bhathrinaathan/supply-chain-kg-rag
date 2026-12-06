@@ -63,7 +63,7 @@ Rules:
 Excerpt:
 {window}"""
 
-SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "TCD MSc Research muthurab@tcd.ie")
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "Your Name your.name@example.com")
 HEADERS = {"User-Agent": SEC_USER_AGENT}
 RATE_PAUSE = 0.15
 

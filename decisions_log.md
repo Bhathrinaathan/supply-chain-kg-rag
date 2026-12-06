@@ -14,7 +14,7 @@ and who made it. Per CLAUDE.md, do not change these without adding an entry here
 **Why:** TCD library access not confirmed. Tasks B+C provide provenance-bearing candidates
 from existing on-disk filings without cost.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 **Impact:** If FactSet access is later confirmed, add `12_ingest_factset.py` and treat B/C
 output as a verification/top-up pass rather than the main build.
@@ -28,7 +28,7 @@ output as a verification/top-up pass rather than the main build.
 
 **Why:** Balances training set size vs. label noise. Locked to prevent post-hoc cherry-picking.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 ---
 
@@ -56,7 +56,7 @@ hop-1 > hop-2 > hop-3 > unconnected gradient.
 All configurations show the same direction. The locked parameters (5d / 1.5×σ) give the
 largest absolute lift. The 2.0×σ sensitivity run confirms robustness.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 ---
 
@@ -90,7 +90,7 @@ and cite the propagation path — not just in retrieval ranking.
 positive. Stage 4-B (RAFT) is unblocked — the LLM reasoning advantage over the retrieval
 advantage is the core contribution.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie) — 2026-07-06
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com) — 2026-07-06
 
 ---
 
@@ -122,7 +122,7 @@ LOO and PCA retained for robustness reporting in the dissertation.
 direction, p≈0.08–0.11, not BH-significant given thin N). JV is the only BH-corrected rejection
 under FF (n=285, +10.15pp) but does not replicate in LOO/PCA — report as exploratory.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie) — 2026-07-06
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com) — 2026-07-06
 
 ---
 
@@ -153,7 +153,7 @@ noise dilution. Conditioning isolates genuine supply-chain propagation events (a
 changes without a new entry). If the conditional signal is clean across benchmarks → proceed to
 Stage 4-A. If only LOO survives → report as benchmark-sensitive finding, discuss with supervisor.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie), pre-registered 2026-07-03
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com), pre-registered 2026-07-03
 
 ---
 
@@ -183,7 +183,7 @@ tokens) is the dissertation-quality run.
 
 **Next:** Full 292-example eval + Kaggle Path B (train_kaggle.py) for the final adapter.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 ---
 
@@ -220,7 +220,7 @@ select the step-1000 checkpoint for evaluation. All F-gate results above used st
 
 **Next:** Kaggle Path B (16-layer QLoRA) for the dissertation-quality adapter.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 ---
 
@@ -241,6 +241,6 @@ a PCA factor) as the expected return. This would require fetching daily ETF pric
 **AR files retained** at data/labeled/events_ar.parquet and event_ticker_pairs_ar.parquet,
 and data/eval/eval_results_ar.json, for dissertation robustness discussion.
 
-**Decided by:** Bhathrinaathan Muthuramalingam (muthurab@tcd.ie)
+**Decided by:** Bhathrinaathan Muthuramalingam (bhathrinaathan@gmail.com)
 
 ---

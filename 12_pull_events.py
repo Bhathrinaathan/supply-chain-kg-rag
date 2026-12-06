@@ -18,7 +18,7 @@ OUTPUT:
     data/raw/events/events_8k.jsonl
 
 USAGE:
-    export SEC_USER_AGENT="TCD MSc Research muthurab@tcd.ie"
+    export SEC_USER_AGENT="Your Name your.name@example.com"
     python 12_pull_events.py
 """
 from __future__ import annotations

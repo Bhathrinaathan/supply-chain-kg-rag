@@ -1,6 +1,6 @@
 # Relationship-Aware RAG + RAFT for Stock-Market Impact Analysis
 
-**Bhathrinaathan Muthuramalingam · muthurab@tcd.ie**  
+**Bhathrinaathan Muthuramalingam · bhathrinaathan@gmail.com**  
 M.Sc. Computer Science Dissertation · Trinity College Dublin
 
 ---
@@ -34,7 +34,7 @@ without starting from scratch.
 - An SEC EDGAR user agent string (your real name + email). SEC requires this on every API
   request. Set it once and forget it:
   ```bash
-  export SEC_USER_AGENT="TCD MSc Research muthurab@tcd.ie"
+  export SEC_USER_AGENT="Your Name your.name@example.com"
   ```
 - A Hugging Face account with access to `meta-llama/Meta-Llama-3.1-8B-Instruct`.
   You need to accept the Llama licence on the model page before you can download weights.
@@ -78,7 +78,7 @@ that you actually need to do.
 
 ```bash
 source .venv/bin/activate
-export SEC_USER_AGENT="TCD MSc Research muthurab@tcd.ie"
+export SEC_USER_AGENT="Your Name your.name@example.com"
 python 01_resolve_entities.py
 ```
 
@@ -107,7 +107,7 @@ correct symbol suffix (EU tickers use `.de`, `.nl`, etc.).
 ### Step 3 — Pull EDGAR customer-concentration filings
 
 ```bash
-export SEC_USER_AGENT="TCD MSc Research muthurab@tcd.ie"
+export SEC_USER_AGENT="Your Name your.name@example.com"
 python 03_pull_edgar.py
 ```
 
@@ -327,7 +327,7 @@ significant abnormal stock-price movement in the five days following each filing
 ### Step 10 — Pull 8-K events
 
 ```bash
-export SEC_USER_AGENT="TCD MSc Research muthurab@tcd.ie"
+export SEC_USER_AGENT="Your Name your.name@example.com"
 python 12_pull_events.py
 ```
 

@@ -37,7 +37,7 @@ import pandas as pd
 import requests
 
 SPARQL = "https://query.wikidata.org/sparql"
-UA = os.environ.get("SEC_USER_AGENT", "TCD MSc Research your.name@tcd.ie")  # reuse contact UA
+UA = os.environ.get("SEC_USER_AGENT", "Your Name your.name@example.com")  # reuse contact UA
 
 QUERY = """
 SELECT ?p ?other ?otherLabel WHERE {{

@@ -14,7 +14,7 @@ NETWORK: needs SEC (data.sec.gov / www.sec.gov) + Wikidata (www.wikidata.org). R
 SEC requires a descriptive User-Agent with a contact email -- set SEC_USER_AGENT below.
 
 USAGE:
-    export SEC_USER_AGENT="TCD MSc Research your.name@tcd.ie"
+    export SEC_USER_AGENT="Your Name your.name@example.com"
     python 01_resolve_entities.py --universe config/universe.csv
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "TCD MSc Research your.name@tcd.ie")
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "Your Name your.name@example.com")
 SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 WIKIDATA_SEARCH = "https://www.wikidata.org/w/api.php"
 
@@ -90,7 +90,7 @@ def main() -> int:
     ap.add_argument("--review", type=Path, default=Path("review/entity_resolution_review.csv"))
     args = ap.parse_args()
 
-    if "your.name@tcd.ie" in SEC_USER_AGENT:
+    if "your.name@example.com" in SEC_USER_AGENT:
         print("[FATAL] set SEC_USER_AGENT to your real email before running (SEC requires it).")
         return 2
 

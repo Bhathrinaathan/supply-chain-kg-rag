@@ -21,7 +21,7 @@ OUTPUTS:
     data/raw/edgar/concentration_hits.jsonl            (one line per detected disclosure)
 
 USAGE:
-    export SEC_USER_AGENT="TCD MSc Research your.name@tcd.ie"
+    export SEC_USER_AGENT="Your Name your.name@example.com"
     python 03_pull_edgar.py --universe config/universe.csv --years 2020 2026
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "TCD MSc Research your.name@tcd.ie")
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "Your Name your.name@example.com")
 HEADERS = {"User-Agent": SEC_USER_AGENT}
 SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik}.json"
 ARCHIVE = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"
@@ -107,7 +107,7 @@ def main() -> int:
     ap.add_argument("--years", nargs=2, type=int, default=[2020, 2026])
     args = ap.parse_args()
 
-    if "your.name@tcd.ie" in SEC_USER_AGENT:
+    if "your.name@example.com" in SEC_USER_AGENT:
         print("[FATAL] set SEC_USER_AGENT to your real email (SEC requires it).")
         return 2
 
