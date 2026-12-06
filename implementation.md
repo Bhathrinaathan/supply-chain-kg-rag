@@ -337,7 +337,7 @@ Two Python agents were built on the Anthropic Tool Use API as a live demonstrati
 - **Model:** Claude Haiku 4.5, MAX_TURNS=10
 - **Tools:** `search_web`, `fetch_page`, `query_edgar_local`, `propose_edge`
 - **Provenance gate in `propose_edge`:** rejects any proposed edge without a valid `https://` source URL; proposals written to `review/candidate_agent_edges.csv` with `approved=PENDING`; script 07 ignores until human sets Y
-- **Status:** tool-level tested; LLM loop not yet run end-to-end
+- **Live run (December 2026):** `--src NVDA --tgt AMD --type competitor_of --verbose` — 8 turns, 7 tool calls (DuckDuckGo searches, local EDGAR query, page fetch, propose_edge). Proposed `competitor_of` edge sourced from NVIDIA FY2021 10-K (SEC EDGAR accession 0001045810-21-000010, filed 2021-01-24), confidence 0.95. AMD named verbatim in the Competition section. Human review set `approved=Y`.
 
 ---
 
@@ -412,7 +412,7 @@ Build an end-to-end system that (a) constructs a provenance-bearing, temporally 
 - Best LM system F1=0.074 (S3), well below sector heuristic F1=0.184 — the relationship signal present at the label layer does not transfer to end-to-end identification
 - RAFT adapter is neutral once the context-construction confound is removed: ΔF1=−0.003, p=0.386
 - The located near-null result places the failure at recall, not precision: LM systems name ~10 firms per event; the average event has 21.6 affected firms
-- Live agent run (December 2026): kg_query_agent completed a 5-turn, 13-tool-call analysis of TSMC's October 2024 supplier price behaviour, identifying the ASML guidance revision as the driving event from graph provenance alone
+- Live agent runs (December 2026): kg_query_agent — 5 turns, 13 tool calls, TSMC/October 2024 question, identified the ASML guidance revision as driver from graph provenance alone; edge_curation_agent — 8 turns, NVDA↔AMD `competitor_of`, sourced from NVIDIA FY2021 10-K, confidence 0.95, human-approved
 
 ---
 
@@ -427,6 +427,6 @@ Build an end-to-end system that (a) constructs a provenance-bearing, temporally 
 
 **Natural next steps:**
 - Re-score predictions against the hop-k-restricted affected set (hop-1 neighbourhood only as recall denominator) — results available without new inference
-- Run edge_curation_agent end-to-end to test the agent-proposed-edge pipeline
+- ~~Run edge_curation_agent end-to-end~~ — **done** (December 2026, NVDA↔AMD, approved=Y)
 - Direction prediction layer on top of identification
 - Holdout evaluation (281 events, reserved untouched)

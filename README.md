@@ -317,6 +317,14 @@ python 09_export_snapshot.py
 **Provenance gate (enforced in code):** `propose_edge` rejects any call without a valid
 `https://...` source URL — the agent cannot fabricate provenance to pass the gate.
 
+**Live run (December 2026):** Ran `--src NVDA --tgt AMD --type competitor_of --verbose`.
+The agent took 8 turns — DuckDuckGo searches, a local EDGAR query, and a page fetch —
+before proposing the edge with confidence 0.95. Source: NVIDIA FY2021 10-K (SEC EDGAR
+accession 0001045810-21-000010, filed 2021-01-24). Raw quote from the Competition section:
+*"Our current competitors include … such as Advanced Micro Devices, or AMD, Intel
+Corporation, and Xilinx, Inc."* Human review set `approved=Y`; edge queued for the next
+script 07 load.
+
 ### Project structure (agents)
 
 ```
