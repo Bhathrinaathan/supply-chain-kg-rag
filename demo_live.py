@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-demo_live.py — Live inference + 5-system comparison demo
+demo_live.py — Live inference + six-system comparison demo
 Supply-Chain RAG + RAFT · Bhathrinaathan Muthuramalingam · TCD M.Sc. 2026
 
 Usage (must activate .venv_mlx first):
@@ -467,13 +467,13 @@ st.markdown("""
 
 # ── TABS ─────────────────────────────────────────────────────────────────────
 tab_compare, tab_live, tab_agg = st.tabs([
-    "📊 5-System Comparison (pre-computed)",
+    "📊 Six-System Comparison (pre-computed)",
     "⚡ Live Inference",
     "📈 Aggregate Results",
 ])
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# TAB 1 — 5-SYSTEM COMPARISON
+# TAB 1 — SIX-SYSTEM COMPARISON
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def _render_comparison(ev: dict, source_list: list) -> None:

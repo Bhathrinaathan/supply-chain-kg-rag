@@ -75,16 +75,19 @@ def label_tickers(pred: list, gt: list):
 # ── aggregate metrics table ──────────────────────────────────────────────────
 def render_metrics_table(metrics: dict):
     rows = []
-    order = ["S0", "S1", "S2", "S3", "S4"]
+    order = ["S0", "S1", "S2", "S3", "S4", "S4P"]
     labels = {
         "S0": "S0 — Sector co-movement",
         "S1": "S1 — LLM-only (no retrieval)",
         "S2": "S2 — LLM + RAG text",
         "S3": "S3 — LLM + RAG + KG",
-        "S4": "S4 — RAFT (proposed ★)",
+        "S4": "S4 — RAFT, stored oracle context",
+        "S4P": "S4′ — RAFT, genuine retrieval (proposed ★)",
     }
     for sid in order:
-        m = metrics["systems"].get(sid, {})
+        m = metrics["systems"].get(sid)
+        if not m:
+            continue
         rows.append({
             "System": labels.get(sid, sid),
             "Precision": f'{m.get("precision", 0):.3f}',
@@ -224,7 +227,7 @@ def render_event_overview(ev, gt, s0_pred, s4_pred, a1_pred, s4_out, a1_out):
 
 # ── aggregate metrics tab ─────────────────────────────────────────────────────
 def render_aggregate(metrics, stat):
-    st.subheader("Five-system comparison (n=292 test events, FF benchmark)")
+    st.subheader("System comparison (n=292 test events, FF benchmark)")
     render_metrics_table(metrics)
 
     st.divider()

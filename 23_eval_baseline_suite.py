@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-23_eval_baseline_suite.py  —  Stage 4-C E1: Five-system baseline comparison.
+23_eval_baseline_suite.py  —  Stage 4-C E1: Six-system baseline comparison.
 
 Systems (all use the same Llama 3.1 8B Instruct base — no closed models):
   S0  TS-only       — sector co-movement baseline (no LLM)
   S1  LLM-only      — Llama 3.1 8B, no retrieval context
   S2  LLM+RAG-text  — hybrid_text retrieval (BM25+BGE) + base model
   S3  LLM+RAG+KG    — hybrid_graph retrieval + base model (no RAFT)
-  S4  Proposed      — hybrid_graph retrieval + RAFT adapter
+  S4  RAFT-stored   — stored RAFT context + RAFT adapter
+  S4P Proposed (S4′) — hybrid_graph retrieval (= S3’s path) + RAFT adapter
 
 Metrics per system:
   Precision / Recall / F1 (macro, per-relation-type breakdown where available)
