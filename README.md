@@ -1,4 +1,4 @@
-# Relationship-Aware RAG + RAFT for Stock-Market Impact Analysis
+# Knowledge-Graph-Augmented Retrieval for Supply-Chain Event Impact Identification
 
 **Bhathrinaathan Muthuramalingam · bhathrinaathan@gmail.com**  
 M.Sc. Computer Science Dissertation · Trinity College Dublin
